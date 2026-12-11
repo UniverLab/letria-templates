@@ -1,6 +1,6 @@
-# texforge-templates
+# letria-templates
 
-Official template registry for [texforge](https://github.com/UniverLab/texforge).
+Official template registry for [Letria](https://github.com/UniverLab/letria) (formerly TeXForge).
 
 ## Available Templates
 
@@ -33,17 +33,19 @@ Note: `contract` is a layout only; the clause text is placeholder wording that y
 
 ```bash
 # Create a project with the default template (general)
-texforge new my-project
+letria new my-project
 
 # Create a project with a specific template
-texforge new my-article -t article
+letria new my-article -t article
 
 # Interactive wizard to set language and other placeholders
-texforge init
+letria init
 
 # Build a project
-texforge build
+letria build
 ```
+
+The legacy `texforge` command remains an alias, so existing scripts keep working.
 
 ## Template Structure
 

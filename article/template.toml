@@ -45,5 +45,5 @@ default = "english"
 [[post_generate]]
 name = "install-packages"
 description = "Install LaTeX packages if needed"
-command = "texforge build"
+command = "letria build"
 optional = true

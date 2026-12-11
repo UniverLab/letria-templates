@@ -52,5 +52,5 @@ default = "english"
 [[post_generate]]
 name = "build"
 description = "Compile the book to PDF"
-command = "texforge build"
+command = "letria build"
 optional = true

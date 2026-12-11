@@ -191,82 +191,82 @@
   itemsep=3pt,topsep=2pt,parsep=0pt}
 
 % Decision record: \begin{decision}{ID}{Title} with three \decisionpart blocks.
-  \newcommand{\decisionpart}[1]{\par\vspace{2pt}{\sffamily\scriptsize\scshape\textls[90]{\color{docaccent}\bfseries#1}}\par\nopagebreak}
-  \newtcolorbox{decision}[2]{enhanced,breakable,colback=white,colframe=docrule,
-    boxrule=0.6pt,arc=0pt,outer arc=0pt,left=11pt,right=11pt,top=8pt,bottom=8pt,
-    before skip=10pt,after skip=10pt,
-    title={\textls[90]{\lblDecision}\hspace{0.6em}\textbf{#1}\hspace{0.6em}#2},
-    fonttitle=\sffamily\small\color{docink},coltitle=docink,
-    colbacktitle=docaccent!8,titlerule=0.6pt,colframe=docrule,
-    toptitle=4pt,bottomtitle=4pt}
+\newcommand{\decisionpart}[1]{\par\vspace{2pt}{\sffamily\scriptsize\scshape\textls[90]{\color{docaccent}\bfseries#1}}\par\nopagebreak}
+\newtcolorbox{decision}[2]{enhanced,breakable,colback=white,colframe=docrule,
+  boxrule=0.6pt,arc=0pt,outer arc=0pt,left=11pt,right=11pt,top=8pt,bottom=8pt,
+  before skip=10pt,after skip=10pt,
+  title={\textls[90]{\lblDecision}\hspace{0.6em}\textbf{#1}\hspace{0.6em}#2},
+  fonttitle=\sffamily\small\color{docink},coltitle=docink,
+  colbacktitle=docaccent!8,titlerule=0.6pt,colframe=docrule,
+  toptitle=4pt,bottomtitle=4pt}
 
-  % Glossary: \begin{termlist} \item[Term] Definition \end{termlist}.
-  \newenvironment{termlist}
-  {\begin{description}[style=nextline,leftmargin=1.2em,itemsep=4pt,topsep=2pt,
-        font={\sffamily\bfseries\color{docaccent}\small}]}
-    {\end{description}}
+% Glossary: \begin{termlist} \item[Term] Definition \end{termlist}.
+\newenvironment{termlist}
+{\begin{description}[style=nextline,leftmargin=1.2em,itemsep=4pt,topsep=2pt,
+      font={\sffamily\bfseries\color{docaccent}\small}]}
+  {\end{description}}
 
-  % Version history table: rows are \vhrow{version}{date}{author}{change}.
-  \newcommand{\vhrow}[4]{#1 & #2 & #3 & #4 \\}
-  \newenvironment{versionhistory}
-  {\begin{tabular}{@{}p{1.6cm}p{2.9cm}p{3.4cm}p{\dimexpr\linewidth-7.9cm-6\tabcolsep\relax}@{}}
-      \toprule
-      \sffamily\small\bfseries\lblVersion & \sffamily\small\bfseries\lblDate &
-      \sffamily\small\bfseries\lblAuthor & \sffamily\small\bfseries\lblChange \\
-      \midrule}
-    {\bottomrule\end{tabular}}
+% Version history table: rows are \vhrow{version}{date}{author}{change}.
+\newcommand{\vhrow}[4]{#1 & #2 & #3 & #4 \\}
+\newenvironment{versionhistory}
+{\begin{tabular}{@{}p{1.6cm}p{2.9cm}p{3.4cm}p{\dimexpr\linewidth-7.9cm-6\tabcolsep\relax}@{}}
+    \toprule
+    \sffamily\small\bfseries\lblVersion & \sffamily\small\bfseries\lblDate &
+    \sffamily\small\bfseries\lblAuthor & \sffamily\small\bfseries\lblChange \\
+    \midrule}
+  {\bottomrule\end{tabular}}
 
-  \begin{document}
+\begin{document}
 
-    % Cover: keep this block to one page. The logo shows only if the file exists.
-    \begingroup
-    \thispagestyle{empty}
-    \covertexture
-    \begin{tikzpicture}[remember picture,overlay]
-      \node[anchor=north west,inner sep=0pt,fill=benchgarnet,minimum width=1.4mm,
-        minimum height=\paperheight] at ([xshift=16mm]current page.north west) {};
-    \end{tikzpicture}
-    \noindent%
-    \begin{minipage}[t][\dimexpr\textheight-2\baselineskip\relax][t]{\textwidth}
-      \raggedright
-      \IfFileExists{\DocLogo}{\placelogo[height=13mm]{\DocLogo}\par\vspace{6mm}}{}
-      {\large\color{docaccent}\caps{\DocOrg}\par}
-      \vspace{38mm}
-      {\fontsize{38}{42}\selectfont\color{docink}\DocTitle\par}
-      \vspace{7mm}
-      {\color{docaccent}\rule{22mm}{1.6pt}\par}
-      \vspace{7mm}
-      {\fontsize{16}{21}\selectfont\itshape\color{docmuted}\DocSubtitle\par}
-      \vfill
-      \begin{tabular}{@{}p{4.2cm}p{4.2cm}p{4.2cm}@{}}
-        \metalabel{\lblOwner} & \metalabel{\lblVersion} & \metalabel{\lblDate} \\[2pt]
-        \DocOwner & \DocVersion & \DocDate \\
-      \end{tabular}
-      \vspace{9mm}\par
-      {\setlength{\fboxsep}{6pt}\setlength{\fboxrule}{0.8pt}\color{docwarn}%
-        \fbox{\sffamily\small\scshape\textls[120]{\bfseries\lblClassification:\ \DocClass}}}
-    \end{minipage}
-    \endgroup
-    \clearpage
-
-    % Document control: owner, review date and version history.
-    \section*{\lblControl}
-    \vspace{-4pt}
-    \begin{tabular}{@{}p{4.1cm}p{4.1cm}p{6cm}@{}}
-      \metalabel{\lblOwner} & \metalabel{\lblVersion} & \metalabel{\lblReview} \\[2pt]
-      \DocOwner & \DocVersion & \DocReview \\[8pt]
-      \metalabel{\lblOrganization} & \metalabel{\lblDate} & \metalabel{\lblClassification} \\[2pt]
-      \DocOrg & \DocDate & \DocClass \\
+  % Cover: keep this block to one page. The logo shows only if the file exists.
+  \begingroup
+  \thispagestyle{empty}
+  \covertexture
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north west,inner sep=0pt,fill=benchgarnet,minimum width=1.4mm,
+      minimum height=\paperheight] at ([xshift=16mm]current page.north west) {};
+  \end{tikzpicture}
+  \noindent%
+  \begin{minipage}[t][\dimexpr\textheight-2\baselineskip\relax][t]{\textwidth}
+    \raggedright
+    \IfFileExists{\DocLogo}{\placelogo[height=13mm]{\DocLogo}\par\vspace{6mm}}{}
+    {\large\color{docaccent}\caps{\DocOrg}\par}
+    \vspace{38mm}
+    {\fontsize{38}{42}\selectfont\color{docink}\DocTitle\par}
+    \vspace{7mm}
+    {\color{docaccent}\rule{22mm}{1.6pt}\par}
+    \vspace{7mm}
+    {\fontsize{16}{21}\selectfont\itshape\color{docmuted}\DocSubtitle\par}
+    \vfill
+    \begin{tabular}{@{}p{4.2cm}p{4.2cm}p{4.2cm}@{}}
+      \metalabel{\lblOwner} & \metalabel{\lblVersion} & \metalabel{\lblDate} \\[2pt]
+      \DocOwner & \DocVersion & \DocDate \\
     \end{tabular}
+    \vspace{9mm}\par
+    {\setlength{\fboxsep}{6pt}\setlength{\fboxrule}{0.8pt}\color{docwarn}%
+      \fbox{\sffamily\small\scshape\textls[120]{\bfseries\lblClassification:\ \DocClass}}}
+  \end{minipage}
+  \endgroup
+  \clearpage
 
-    \vspace{1.6em}
-    {\sffamily\bfseries\lblHistory\par}
-    \input{sections/{{language}}-front}
+  % Document control: owner, review date and version history.
+  \section*{\lblControl}
+  \vspace{-4pt}
+  \begin{tabular}{@{}p{4.1cm}p{4.1cm}p{6cm}@{}}
+    \metalabel{\lblOwner} & \metalabel{\lblVersion} & \metalabel{\lblReview} \\[2pt]
+    \DocOwner & \DocVersion & \DocReview \\[8pt]
+    \metalabel{\lblOrganization} & \metalabel{\lblDate} & \metalabel{\lblClassification} \\[2pt]
+    \DocOrg & \DocDate & \DocClass \\
+  \end{tabular}
 
-    \vspace{2.4em}
-    \tableofcontents
-    \clearpage
+  \vspace{1.6em}
+  {\sffamily\bfseries\lblHistory\par}
+  \input{sections/{{language}}-front}
 
-    \input{sections/{{language}}}
+  \vspace{2.4em}
+  \tableofcontents
+  \clearpage
 
-  \end{document}
+  \input{sections/{{language}}}
+
+\end{document}

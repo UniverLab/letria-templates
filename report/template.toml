@@ -81,5 +81,5 @@ default = "plain"
 [[post_generate]]
 name = "build"
 description = "Compile the report to PDF"
-command = "texforge build"
+command = "letria build"
 optional = true
