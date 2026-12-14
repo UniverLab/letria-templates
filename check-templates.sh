@@ -25,6 +25,18 @@ err() { printf '%s\n' "$*" >&2; }
 
 has_template() { [[ -f "$REPO_ROOT/$1/template.toml" ]]; }
 
+CLEAN_BUILD_TEMPLATES=(general article)
+
+is_clean_build_template() { # exact-match membership test for CLEAN_BUILD_TEMPLATES
+  local needle=$1 t
+  for t in "${CLEAN_BUILD_TEMPLATES[@]}"; do
+    if [[ "$t" == "$needle" ]]; then
+      return 0
+    fi
+  done
+  return 1
+}
+
 # ---------------------------------------------------------------------------
 # Argument parsing: [--changed <rev>] [NAME...]
 # ---------------------------------------------------------------------------
@@ -365,6 +377,11 @@ step_letria() {
   log="$LOGDIR/$T.build.log"
   if ! (cd "$dest" && letria build) >"$log" 2>&1; then
     fail_step "letria build: $(first_line "$log")" "$log"; return 1
+  fi
+  if is_clean_build_template "$T" && grep -q 'WARNINGS (' "$log"; then
+    local warn_line
+    warn_line="$(awk '/WARNINGS \(/{getline; sub(/^[[:space:]]+/, ""); print; exit}' "$log")"
+    fail_step "letria build reported: $warn_line" "$log"; return 1
   fi
 
   log="$LOGDIR/$T.pdfcheck.log"
