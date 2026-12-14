@@ -420,7 +420,7 @@ for T in "${TEMPLATES[@]}"; do
   run_step "manifest" step_manifest      || continue
   run_step "placeholders" step_placeholders || continue
   run_step "render" step_render          || continue
-  run_step "letria" step_letria      || continue
+  run_step "letria" step_letria          || continue
   run_step "previews" step_previews      || continue
   run_step "content" step_content        || continue
 done
