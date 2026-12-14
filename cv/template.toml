@@ -60,5 +60,5 @@ default = "english"
 [[post_generate]]
 name = "build"
 description = "Compile the CV to PDF"
-command = "texforge build"
+command = "letria build"
 optional = true

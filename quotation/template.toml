@@ -270,5 +270,5 @@ default = "spanish"
 [[post_generate]]
 name = "build"
 description = "Compile the quotation to PDF"
-command = "texforge build"
+command = "letria build"
 optional = true

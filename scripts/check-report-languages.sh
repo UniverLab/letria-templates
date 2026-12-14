@@ -199,23 +199,23 @@ entry = "main.tex"
 bibliography = "bib/references.bib"
 EOF
 
-  if ! texforge check >/dev/null 2>&1; then
-    echo "FAIL: texforge check failed for $lang"
+  if ! letria check >/dev/null 2>&1; then
+    echo "FAIL: letria check failed for $lang"
     return 1
   fi
 
-  if ! texforge fmt --check >/dev/null 2>&1; then
-    echo "FAIL: texforge fmt --check failed for $lang"
+  if ! letria fmt --check >/dev/null 2>&1; then
+    echo "FAIL: letria fmt --check failed for $lang"
     return 1
   fi
 
-  if ! texforge build >/dev/null 2>&1; then
-    echo "FAIL: texforge build failed for $lang"
+  if ! letria build >/dev/null 2>&1; then
+    echo "FAIL: letria build failed for $lang"
     return 1
   fi
 
   local pdf_text
-  pdf_text="$(texforge pdf text 2>/dev/null | head -500)"
+  pdf_text="$(letria pdf text 2>/dev/null | head -500)"
 
   # Check (a) no English cover defaults in non-English renders
   if [[ "$lang" != "english" ]]; then
@@ -336,23 +336,23 @@ entry = "main.tex"
 bibliography = "bib/references.bib"
 EOF
 
-  if ! texforge check >/dev/null 2>&1; then
-    echo "FAIL: texforge check failed for Spanish explicit"
+  if ! letria check >/dev/null 2>&1; then
+    echo "FAIL: letria check failed for Spanish explicit"
     return 1
   fi
 
-  if ! texforge fmt --check >/dev/null 2>&1; then
-    echo "FAIL: texforge fmt --check failed for Spanish explicit"
+  if ! letria fmt --check >/dev/null 2>&1; then
+    echo "FAIL: letria fmt --check failed for Spanish explicit"
     return 1
   fi
 
-  if ! texforge build >/dev/null 2>&1; then
-    echo "FAIL: texforge build failed for Spanish explicit"
+  if ! letria build >/dev/null 2>&1; then
+    echo "FAIL: letria build failed for Spanish explicit"
     return 1
   fi
 
   local pdf_text
-  pdf_text="$(texforge pdf text 2>/dev/null | head -500)"
+  pdf_text="$(letria pdf text 2>/dev/null | head -500)"
 
   local explicit=(
     "Subtítulo Explícito"

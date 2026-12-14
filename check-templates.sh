@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 #
-# check-templates.sh — offline gate for texforge-templates.
+# check-templates.sh — offline gate for letria-templates.
 #
 # Validates every template in the working tree without ever running
-# `texforge new` (which refreshes cached templates from the remote registry)
-# and without writing to ~/.texforge. All rendering happens in a throwaway
+# `letria new` (which refreshes cached templates from the remote registry)
+# and without writing to ~/.letria (or the legacy ~/.texforge). All rendering happens in a throwaway
 # temp directory; previews land under the git dir (never committed).
 #
 # Usage:
@@ -24,6 +24,18 @@ PREVIEW_ROOT="$GITDIR/template-previews"
 err() { printf '%s\n' "$*" >&2; }
 
 has_template() { [[ -f "$REPO_ROOT/$1/template.toml" ]]; }
+
+CLEAN_BUILD_TEMPLATES=(general article)
+
+is_clean_build_template() { # exact-match membership test for CLEAN_BUILD_TEMPLATES
+  local needle=$1 t
+  for t in "${CLEAN_BUILD_TEMPLATES[@]}"; do
+    if [[ "$t" == "$needle" ]]; then
+      return 0
+    fi
+  done
+  return 1
+}
 
 # ---------------------------------------------------------------------------
 # Argument parsing: [--changed <rev>] [NAME...]
@@ -340,13 +352,13 @@ step_render() {
   fi
 }
 
-# --- Step d: texforge pipeline ---------------------------------------------
-step_texforge() {
+# --- Step d: letria pipeline -----------------------------------------------
+step_letria() {
   local dest="$WORK/$T" log
 
   log="$LOGDIR/$T.check.log"
-  if ! (cd "$dest" && texforge check) >"$log" 2>&1; then
-    fail_step "texforge check: $(first_line "$log")" "$log"; return 1
+  if ! (cd "$dest" && letria check) >"$log" 2>&1; then
+    fail_step "letria check: $(first_line "$log")" "$log"; return 1
   fi
   if grep -E 'WARNING|ERROR' "$log" >/dev/null; then
     local finding
@@ -354,22 +366,27 @@ step_texforge() {
     if [[ -z "$finding" ]]; then
       finding="$(grep -m1 -E 'WARNING|ERROR' "$log" || true)"
     fi
-    fail_step "texforge check reported: $(printf '%s' "$finding" | sed 's/^[[:space:]]*//')" "$log"; return 1
+    fail_step "letria check reported: $(printf '%s' "$finding" | sed 's/^[[:space:]]*//')" "$log"; return 1
   fi
 
   log="$LOGDIR/$T.fmt.log"
-  if ! (cd "$dest" && texforge fmt --check) >"$log" 2>&1; then
-    fail_step "texforge fmt --check: $(first_line "$log")" "$log"; return 1
+  if ! (cd "$dest" && letria fmt --check) >"$log" 2>&1; then
+    fail_step "letria fmt --check: $(first_line "$log")" "$log"; return 1
   fi
 
   log="$LOGDIR/$T.build.log"
-  if ! (cd "$dest" && texforge build) >"$log" 2>&1; then
-    fail_step "texforge build: $(first_line "$log")" "$log"; return 1
+  if ! (cd "$dest" && letria build) >"$log" 2>&1; then
+    fail_step "letria build: $(first_line "$log")" "$log"; return 1
+  fi
+  if is_clean_build_template "$T" && grep -q 'WARNINGS (' "$log"; then
+    local warn_line
+    warn_line="$(awk '/WARNINGS \(/{getline; sub(/^[[:space:]]+/, ""); print; exit}' "$log")"
+    fail_step "letria build reported: $warn_line" "$log"; return 1
   fi
 
   log="$LOGDIR/$T.pdfcheck.log"
-  if ! (cd "$dest" && texforge pdf check) >"$log" 2>&1; then
-    fail_step "texforge pdf check: $(first_line "$log")" "$log"; return 1
+  if ! (cd "$dest" && letria pdf check) >"$log" 2>&1; then
+    fail_step "letria pdf check: $(first_line "$log")" "$log"; return 1
   fi
 }
 
@@ -382,18 +399,18 @@ step_previews() {
   mkdir -p "$dir"
 
   log="$LOGDIR/$T.preview.log"
-  if ! (cd "$dest" && texforge preview --scale 1.5 --out "$dir") >"$log" 2>&1; then
-    fail_step "texforge preview: $(first_line "$log")" "$log"; return 1
+  if ! (cd "$dest" && letria preview --scale 1.5 --out "$dir") >"$log" 2>&1; then
+    fail_step "letria preview: $(first_line "$log")" "$log"; return 1
   fi
 
   log="$LOGDIR/$T.pdfinfo.log"
-  if ! (cd "$dest" && texforge pdf info) >"$log" 2>&1; then
-    fail_step "texforge pdf info: $(first_line "$log")" "$log"; return 1
+  if ! (cd "$dest" && letria pdf info) >"$log" 2>&1; then
+    fail_step "letria pdf info: $(first_line "$log")" "$log"; return 1
   fi
   local pages
   pages="$(sed -n 's/^pages: *//p' "$log" | head -n 1)"
   if [[ -z "$pages" ]]; then
-    fail_step "texforge pdf info: no page count in output" "$log"; return 1
+    fail_step "letria pdf info: no page count in output" "$log"; return 1
   fi
   PAGES[$T]="$pages"
 }
@@ -420,7 +437,7 @@ for T in "${TEMPLATES[@]}"; do
   run_step "manifest" step_manifest      || continue
   run_step "placeholders" step_placeholders || continue
   run_step "render" step_render          || continue
-  run_step "texforge" step_texforge      || continue
+  run_step "letria" step_letria          || continue
   run_step "previews" step_previews      || continue
   run_step "content" step_content        || continue
 done

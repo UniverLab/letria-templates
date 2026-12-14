@@ -1,6 +1,6 @@
-# Contributing to texforge-templates
+# Contributing to letria-templates
 
-Thanks for wanting to contribute a template! This guide explains how to create and submit one following texforge Phase 1 specifications.
+Thanks for wanting to contribute a template! This guide explains how to create and submit one following **[Letria](https://github.com/UniverLab/letria)** (formerly TeXForge) Phase 1 specifications.
 
 ## Template Structure
 
@@ -56,7 +56,7 @@ default = "english"
 [[post_generate]]
 name = "build"
 description = "Compile the template to PDF"
-command = "texforge build"
+command = "letria build"
 optional = true                          # user can skip this script
 ```
 
@@ -72,7 +72,7 @@ optional = true                          # user can skip this script
 
 Default values can reference user config via `{{key}}`:
 
-- `{{user.name}}` — from `~/.texforge/config.toml` [user] section
+- `{{user.name}}` — from `~/.letria/config.toml` [user] section (Letria also reads the legacy `~/.texforge/config.toml` when the Letria file is absent)
 - `{{user.email}}` — user email
 - `{{institution.name}}` — institution name
 - `{{institution.address}}` — institution address
@@ -92,9 +92,9 @@ If the user has configured `user.name = "Jane Doe"`, the default will be "Jane D
 
 When generating a project, placeholders are resolved in this order:
 
-1. **CLI arguments** (highest priority) — `texforge new myproj -t my-template --title "My Doc"`
-2. **Project config** — `./.texforge/config.toml`
-3. **User config** — `~/.texforge/config.toml`
+1. **CLI arguments** (highest priority) — `letria new myproj -t my-template --title "My Doc"`
+2. **Project config** — `./.letria/config.toml`
+3. **User config** — `~/.letria/config.toml` (legacy `~/.texforge/config.toml` is read as a fallback)
 4. **Template defaults** — values in this `template.toml`
 5. **Interactive prompt** — if required and no value found in chain above
 
@@ -138,7 +138,7 @@ Use `{{placeholder_name}}` in `.tex` files for substitution:
 \date{{{date}}}
 ```
 
-The texforge generator will replace `{{language}}` with the user's configured language, and other placeholders with their resolved values.
+The Letria generator will replace `{{language}}` with the user's configured language, and other placeholders with their resolved values.
 
 ### Rules
 
@@ -190,7 +190,7 @@ Example:
 [[post_generate]]
 name = "install-deps"
 description = "Download and cache required LaTeX packages"
-command = "texforge build --dry-run"
+command = "letria build --dry-run"
 optional = true
 ```
 
@@ -213,11 +213,11 @@ descripcion = "Short description of the template"
 version = "1.0.0"
 ```
 
-3. **Validate**: Run `texforge fmt` to format your template files
+3. **Validate**: Run `letria fmt` to format your template files
 4. **Test generation**: Create a test project and verify:
    - All placeholders are correctly substituted
    - Language switching works via the `{{language}}` placeholder
-   - PDF generation succeeds with `texforge build`
+   - PDF generation succeeds with `letria build`
 5. **Open a PR** with a description of:
    - What use case the template addresses
    - Any special placeholders or features
@@ -226,11 +226,11 @@ version = "1.0.0"
 
 ## Checking a template
 
-`check-templates.sh` (at the repo root, not in a folder: texforge lists every
+`check-templates.sh` (at the repo root, not in a folder: letria lists every
 top-level directory of this repo as a template) validates templates offline: it never runs
-`texforge new` (which would refresh cached templates from the remote registry
+`letria new` (which would refresh cached templates from the remote registry
 and test the published copy instead of your working tree), it renders into a
-throwaway temp directory, and it never writes to `~/.texforge`. Every template
+throwaway temp directory, and it never writes to `~/.letria` (or the legacy `~/.texforge`). Every template
 spec in the development queue is gated by this script.
 
 ### Usage
@@ -256,8 +256,8 @@ template (the next template still runs).
 | a | manifest | `template.toml` parses; `id` equals the directory name; `version` matches `^[0-9]+\.[0-9]+\.[0-9]+$`; `registry.toml` has a `[[templates]]` entry with `nombre = <name>` and the same `version` |
 | b | placeholders | every `{{token}}` in the template's files (except `template.toml` itself) is declared as a `[[placeholders]]` `name`, or is one of `user.name`, `user.email`, `institution.name` |
 | c | render | the template is copied to a temp dir (without `template.toml`), every `{{token}}` is replaced with its `default` (or a `Sample …` stand-in), and a `project.toml` is written (`[document]` + `[build] entry = "main.tex"`, plus `bibliography = "bib/references.bib"` when that file exists) |
-| d | texforge | in the rendered copy: `texforge check` exits 0 **and** prints no line matching `WARNING\|ERROR`; `texforge fmt --check` exits 0; `texforge build` exits 0; `texforge pdf check` exits 0 |
-| e | previews | `texforge preview --scale 1.5` writes PNG pages into `<git-dir>/template-previews/<name>/` (the directory is emptied first), and the page count is read from `texforge pdf info` |
+| d | letria | in the rendered copy: `letria check` exits 0 **and** prints no line matching `WARNING\|ERROR`; `letria fmt --check` exits 0; `letria build` exits 0; `letria pdf check` exits 0 |
+| e | previews | `letria preview --scale 1.5` writes PNG pages into `<git-dir>/template-previews/<name>/` (the directory is emptied first), and the page count is read from `letria pdf info` |
 | f | content | *(requirements skipped for `letter`, `cv`, `contract` and `quotation`)* `main.tex` or a file it `\input`s contains a `\begin{code}[lang=…]` block, and at least one `\begin{mermaid}` / `\begin{graphviz}` / `\begin{d2}` whose options contain `style=`. For **every** template: no `\usepackage[utf8]{inputenc}`, no `\lstdefinestyle`, no `\begin{lstlisting}`, no `\usepackage{minted}` |
 
 ### Where previews land
@@ -281,5 +281,5 @@ failure it also prints the last 40 lines of the failing command's output.
 
 ## Questions
 
-Open an issue in the [texforge repository](https://github.com/UniverLab/texforge) or check the main CLI docs.
+Open an issue in the [Letria repository](https://github.com/UniverLab/letria) or check the main CLI docs.
 
